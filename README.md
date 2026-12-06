@@ -147,3 +147,7 @@ Hope is an experimental personal AI desktop companion under active development. 
 GitHub: [@hoorqureshi-pixel](https://github.com/hoorqureshi-pixel)
 
 Project: [Hope AI Desktop Companion](https://github.com/hoorqureshi-pixel/Hope-AI-Desktop-Companion)
+
+## Application Preview
+
+![Hope AI Desktop Companion](assets/hope-demo.png)
