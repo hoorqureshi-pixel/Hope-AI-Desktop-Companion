@@ -1,0 +1,4 @@
+qwen-tts
+transformers
+soundfile
+sounddevice

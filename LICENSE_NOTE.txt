@@ -1,0 +1,3 @@
+Hope is a personal desktop companion project assembled for the user.
+The included cat image and voice reference were supplied by the user for this project.
+Qwen, Ollama, PySide6, PyTorch, Whisper, and related packages retain their respective licenses and terms.
