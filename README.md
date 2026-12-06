@@ -1,34 +1,149 @@
-HOPE — CLEAN FINAL DESKTOP COMPANION
-====================================
-This is a separate, clean project folder. It does not need any of the previous Hope folders.
+# Hope — AI Desktop Companion
 
-WHAT'S INCLUDED
-- Hope chat window with your cat image
-- Local Ollama chat (Qwen 2.5 3B)
-- Replies stream into the chat without QTextEdit.insertText errors
-- Voice status is explicit: starting / generating / speaking / complete
-- Optional local cloned voice using your supplied voice reference
-- Optional microphone transcription (local Whisper; requires voice setup)
-- Kitty size slider remembers its setting
-- Chat history is kept in the current session
+Hope is a Python-based desktop AI companion designed around a friendly cat interface. It combines local language-model inference, desktop interaction, and optional voice capabilities to create a personal AI assistant that runs on a user's computer.
 
-FIRST SETUP (CHAT)
-1. Extract this ZIP to a normal folder, e.g. Desktop\Hope_FINAL_CLEAN.
-2. Double-click INSTALL_HOPE.bat and let it finish.
-3. Double-click SETUP_OLLAMA.bat and let qwen2.5:3b download.
-4. Double-click START_HOPE.bat.
+## Overview
 
-VOICE (OPTIONAL; DO AFTER CHAT WORKS)
-1. Double-click INSTALL_VOICE.bat.
-2. This installs CPU PyTorch, Qwen TTS and Whisper. It can take a while and needs several GB of disk space.
-3. Open Hope and turn on "Speak replies in Hope's voice".
-4. First voice use downloads the local voice model; first microphone use also downloads Whisper.
+The project explores how locally hosted AI models can be integrated into an interactive desktop application, with an emphasis on conversational interaction, voice processing, and a lightweight graphical interface.
 
-IMPORTANT
-- Ollama is a separate application. SETUP_OLLAMA.bat opens the official installer if it is missing.
-- Chat model: qwen2.5:3b. You can change HOPE_CHAT_MODEL in START_HOPE.bat if needed.
-- Voice service logs: hope_voice.log. Chat errors are shown in Hope's status or this terminal.
-- The cloned voice is generated from the included audio reference. Voice generation is local after model download.
-- Screen monitoring is intentionally not included in this stable base: it is not needed for chat or voice and should only be added after this version runs reliably.
-- This package was syntax-checked and reviewed for the previous QTextEdit.insertText issue. It cannot be end-to-end tested on your Windows laptop from here; if Windows, Python, or model downloads fail, send the exact error window.
-- Keep this ZIP until Hope launches successfully. Once this clean version works, you can delete the old Hope folders.
+## Features
+
+- **Desktop Interface:** Interactive chat window with a custom cat-themed visual.
+- **Local AI Chat:** Uses Ollama with Qwen 2.5 3B for locally generated responses.
+- **Voice Generation:** Optional voice synthesis using Qwen3-TTS and a supplied voice reference.
+- **Speech Recognition:** Optional microphone input and transcription using Whisper.
+- **Streaming Responses:** Displays generated chat responses progressively.
+- **Voice Status Indicators:** Tracks voice service states such as starting, generating, speaking, and complete.
+- **Resizable Interface:** Includes a cat-size slider that remembers its setting.
+- **Session History:** Maintains conversation history during the current session.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Desktop GUI | PySide6 |
+| Local LLM Runtime | Ollama |
+| Language Model | Qwen 2.5 3B |
+| Text-to-Speech | Qwen3-TTS |
+| Speech Recognition | Whisper |
+| Numerical Processing | NumPy |
+| Version Control | Git and GitHub |
+
+## Architecture
+
+Hope uses separate components for its desktop interface, language-model interaction, and voice processing.
+
+- `main.py` — Desktop application and chat interface.
+- `voice_service.py` — Local voice service for speech generation and transcription.
+- `assets/` — Visual assets used by the application.
+- `requirements.txt` — Core Python dependencies.
+- `requirements-voice.txt` — Additional voice-processing dependencies.
+
+## Installation
+
+### Prerequisites
+
+- Windows
+- Python 3.13
+- Ollama
+- Git (optional, for cloning the repository)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/hoorqureshi-pixel/Hope-AI-Desktop-Companion.git
+cd Hope-AI-Desktop-Companion
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure Ollama
+
+Install Ollama and download the required model:
+
+```bash
+ollama pull qwen2.5:3b
+```
+
+Make sure Ollama is running.
+
+### 5. Launch Hope
+
+```bash
+python main.py
+```
+
+### Optional voice setup
+
+Voice functionality requires additional dependencies and model downloads.
+
+```bash
+python -m pip install -r requirements-voice.txt
+```
+
+The voice service also requires its configured Qwen3-TTS and Whisper models. Refer to the setup scripts and project configuration for additional setup requirements.
+
+## Project Structure
+
+```text
+Hope-AI-Desktop-Companion/
+│
+├── assets/
+│   └── hope.png
+│
+├── main.py
+├── voice_service.py
+├── requirements.txt
+├── requirements-voice.txt
+├── README.md
+├── LICENSE_NOTE.txt
+├── INSTALL_HOPE.bat
+├── INSTALL_VOICE.bat
+├── SETUP_OLLAMA.bat
+├── START_HOPE.bat
+└── .gitignore
+```
+
+## Current Limitations
+
+- Voice generation can be computationally expensive on CPU-based systems.
+- Voice functionality requires separate model downloads and setup.
+- Performance depends on the hardware and locally available resources.
+- Chat history is currently maintained for the active session.
+
+## Future Improvements
+
+- Lower-latency voice generation and playback.
+- Improved speech interaction.
+- Persistent conversation history.
+- Better resource optimisation.
+- Expanded desktop interaction capabilities.
+
+## Project Status
+
+Hope is an experimental personal AI desktop companion under active development. Features and performance may change as the project evolves.
+
+## Author
+
+**Hoor Qureshi**
+
+GitHub: [@hoorqureshi-pixel](https://github.com/hoorqureshi-pixel)
+
+Project: [Hope AI Desktop Companion](https://github.com/hoorqureshi-pixel/Hope-AI-Desktop-Companion)
